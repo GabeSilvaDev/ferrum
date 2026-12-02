@@ -2,11 +2,16 @@ name: CI
 
 on:
     push:
-        branches: [main, master, 0.x]
+        branches: [main]
     pull_request:
 
 permissions:
     contents: read
+
+# The application lives in ferrum/, next to the Docker files at the repository root.
+defaults:
+    run:
+        working-directory: ferrum
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
@@ -47,6 +52,7 @@ jobs:
 
             - uses: Swatinem/rust-cache@v2
               with:
+                  workspaces: ferrum
                   cache-on-failure: true
 
             - name: Lint
@@ -65,6 +71,7 @@ jobs:
               with:
                   node-version: 24
                   cache: npm
+                  cache-dependency-path: ferrum/package-lock.json
 
             - name: Install dependencies
               run: npm ci
