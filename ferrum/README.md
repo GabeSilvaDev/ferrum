@@ -1,34 +1,45 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ferrum application
 
-## About Laravel
+This folder holds the application itself: the Rust backend and the React frontend. The project overview, the stack and the setup steps are in the [repository README](../README.md) ([Português](../README.pt-BR.md)).
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## What is where
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+```
+src/                   Rust backend
+  app.rs               application setup: migrations, auth, routing, middleware
+  testing.rs           test environment
+  routes/              route definitions
+  http/handlers/       request handlers
+  http/middleware/     middleware
+  models/              database models and factories
+  config/              configuration structs
+  console/             console commands
+database/              migrations, schema and seeders
+resources/js/          React frontend, with the Inertia pages in pages/
+resources/views/       HTML shell that Inertia renders into
+tests/                 backend feature tests
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Environment
 
-## Learning Laravel
+Copy `.env.example` to `.env`. The database host in it is `db`, the PostgreSQL service from `compose.yml` at the repository root.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+## Commands
 
-## Code of Conduct
+Everything runs inside the `app` container. From the repository root:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```sh
+docker compose exec app laravel list                  # every application command
+docker compose exec app laravel migrate               # run pending migrations
+docker compose exec app cargo test                    # backend tests
+docker compose exec app cargo clippy --all-targets    # Rust lint
+docker compose exec app cargo fmt                     # Rust format
+docker compose exec app npm run types:check           # frontend type check
+docker compose exec app npm run check                 # frontend lint and format
+```
 
-## Security Vulnerabilities
+The CI workflow in `.github/workflows/ci.yml` runs the same checks on every push.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Conventions
 
-## License
-
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The rules for this codebase are in [AGENTS.md](AGENTS.md): the backend layers, the naming, and how tests are written.

@@ -97,4 +97,6 @@ ferrum/        a aplicação
 
 ## Licença
 
-O esqueleto da aplicação vem do app inicial do Laravel for Rust, que usa a licença MIT. Veja `ferrum/LICENSE.md`.
+Este repositório não tem licença de código aberto. Ele é público para que o código possa ser lido.
+
+A aplicação partiu do app inicial do Laravel for Rust, que o Laravel publica sob a licença MIT. Esse aviso continua em `ferrum/LICENSE.md` e cobre apenas o código do app inicial.

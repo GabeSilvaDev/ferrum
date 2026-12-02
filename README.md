@@ -97,4 +97,6 @@ ferrum/        the application
 
 ## License
 
-The application skeleton comes from the Laravel for Rust starter, which is MIT licensed. See `ferrum/LICENSE.md`.
+This repository has no open source license. It is public so the code can be read.
+
+The application started from the Laravel for Rust starter, which Laravel publishes under the MIT license. That notice stays in `ferrum/LICENSE.md` and covers only the starter code.
