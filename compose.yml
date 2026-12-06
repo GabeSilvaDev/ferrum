@@ -9,32 +9,86 @@ services:
     init: true
     volumes:
       - .:/workspace
-      - cargo-home:/home/dev/.cargo
+      - cargo-registry:/home/dev/.cargo/registry
+      - cargo-git:/home/dev/.cargo/git
+      - cargo-target:/cargo-target
     environment:
-      # Fewer parallel rustc jobs keeps the build inside the memory cap.
-      CARGO_BUILD_JOBS: "4"
-      # The server and Vite default to loopback, which a published port cannot reach.
+      CARGO_BUILD_JOBS: ${CARGO_BUILD_JOBS:-4}
+      CARGO_TARGET_DIR: /cargo-target
       SERVER_HOST: 0.0.0.0
       VITE_DEV_HOST: 0.0.0.0
+      MONGO_URL: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/?authSource=admin
     mem_limit: 6g
     memswap_limit: 6g
     cpus: 6
     ports:
-      - "127.0.0.1:8000:8000"
-      - "127.0.0.1:5173:5173"
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+      - "127.0.0.1:${VITE_PORT:-5173}:5173"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
 
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
-      # Local test database, reachable only inside the compose network.
       POSTGRES_HOST_AUTH_METHOD: trust
       POSTGRES_DB: laravel
+      POSTGRES_USER: postgres
     volumes:
       - pg-data:/var/lib/postgresql/data
     mem_limit: 512m
+    memswap_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: >
+      redis-server
+      --maxmemory 200mb
+      --maxmemory-policy volatile-lru
+      --appendonly yes
+    mem_limit: 256m
+    memswap_limit: 256m
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?defina MONGO_USER no .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?defina MONGO_PASSWORD no .env}
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+    mem_limit: 1g
+    memswap_limit: 1g
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
 
 volumes:
-  cargo-home:
+  cargo-registry:
+  cargo-git:
+  cargo-target:
   pg-data:
+  redis-data:
+  mongo-data:

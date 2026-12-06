@@ -14,8 +14,8 @@ ARG UID=1000
 ARG GID=1000
 RUN groupadd -g "$GID" dev \
  && useradd -m -u "$UID" -g "$GID" -s /bin/bash dev \
- && mkdir -p /home/dev/.cargo /workspace \
- && chown -R dev:dev /home/dev /workspace
+ && mkdir -p /home/dev/.cargo/registry /home/dev/.cargo/git /cargo-target /workspace \
+ && chown -R dev:dev /home/dev /cargo-target /workspace
 
 USER dev
 # Toolchain binaries stay in /usr/local/cargo/bin; the registry and git

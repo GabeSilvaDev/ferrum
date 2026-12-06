@@ -62,6 +62,7 @@ You need Docker with Compose. Rust and Node run inside the container, so nothing
 From the repository root:
 
 ```sh
+cp .env.example .env                 # then set MONGO_PASSWORD
 cp ferrum/.env.example ferrum/.env
 docker compose build
 docker compose run --rm app npm install
@@ -91,7 +92,7 @@ docker compose exec app npm run types:check    # frontend type check
 
 ```
 Dockerfile     Rust 1.99, Node 24 and the Laravel CLI
-compose.yml    the application and PostgreSQL
+compose.yml    the application, PostgreSQL, Redis and MongoDB
 ferrum/        the application
 ```
 
