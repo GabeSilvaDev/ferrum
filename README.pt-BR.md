@@ -62,6 +62,7 @@ Hoje só existem os dois testes de feature que vêm no app inicial.
 A partir da raiz do repositório:
 
 ```sh
+cp .env.example .env                 # depois defina MONGO_PASSWORD
 cp ferrum/.env.example ferrum/.env
 docker compose build
 docker compose run --rm app npm install
@@ -91,7 +92,7 @@ docker compose exec app npm run types:check    # checagem de tipos do front-end
 
 ```
 Dockerfile     Rust 1.99, Node 24 e a CLI do Laravel
-compose.yml    a aplicação e o PostgreSQL
+compose.yml    a aplicação, PostgreSQL, Redis e MongoDB
 ferrum/        a aplicação
 ```
 
