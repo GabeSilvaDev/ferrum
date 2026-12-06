@@ -73,13 +73,13 @@ Guias oficiais: `https://github.com/laravel/rust-framework/blob/0.x/docs/<guia>.
 
 Sem isto, o resto trava no compilador. Material: "The Rust Book" (`https://doc.rust-lang.org/book/`), capítulos 3 a 10.
 
-- [ ] Sei a diferença entre `let` e `let mut`.
-- [ ] Sei o que é ownership e a diferença entre `T`, `&T` e `&mut T`.
-- [ ] Sei usar `Option<T>` e `Result<T, E>`, e o que o operador `?` faz.
-- [ ] Sei declarar `struct`, `impl` e `trait`, e implementar um trait para uma struct.
-- [ ] Sei como funcionam módulos: `mod`, `pub`, `use` e o arquivo `mod.rs`.
-- [ ] Sei o básico de `async fn` e `.await`.
-- [ ] Li `src/app.rs`, `src/routes/web.rs`, `src/http/handlers/welcome.rs` e `src/models/user.rs` e entendo cada linha.
+- [X] Sei a diferença entre `let` e `let mut`.
+- [x] Sei o que é ownership e a diferença entre `T`, `&T` e `&mut T`.
+- [X] Sei usar `Option<T>` e `Result<T, E>`, e o que o operador `?` faz.
+- [X] Sei declarar `struct`, `impl` e `trait`, e implementar um trait para uma struct.
+- [x] Sei como funcionam módulos: `mod`, `pub`, `use` e o arquivo `mod.rs`.
+- [x] Sei o básico de `async fn` e `.await`.
+- [x] Li `src/app.rs`, `src/routes/web.rs`, `src/http/handlers/welcome.rs` e `src/models/user.rs` e entendo cada linha.
 
 Pronto quando: você consegue explicar em voz alta o que `welcome.rs` faz e por que `show` é `pub async fn`.
 
@@ -87,12 +87,12 @@ Pronto quando: você consegue explicar em voz alta o que `welcome.rs` faz e por 
 
 Guias: `redis.md`, `cache.md`, `configuration.md`.
 
-- [ ] Adicionar um serviço `redis` no `compose.yml`, com `mem_limit`.
-- [ ] Adicionar um serviço `mongo` no `compose.yml`, com `mem_limit` e volume nomeado.
-- [ ] Não publicar as portas desses dois serviços no host; o app os alcança pelo nome do serviço.
-- [ ] Ajustar `REDIS_URL` no `.env` para o host do serviço.
-- [ ] Criar a variável de ambiente com a URL do MongoDB no `.env`.
-- [ ] `docker compose up -d` sobe quatro containers sem erro.
+- [X] Adicionar um serviço `redis` no `compose.yml`, com `mem_limit`.
+- [X] Adicionar um serviço `mongo` no `compose.yml`, com `mem_limit` e volume nomeado.
+- [X] Não publicar as portas desses dois serviços no host; o app os alcança pelo nome do serviço.
+- [X] Ajustar `REDIS_URL` no `.env` para o host do serviço.
+- [X] Criar a variável de ambiente com a URL do MongoDB no `.env`.
+- [X] `docker compose up -d` sobe quatro containers sem erro.
 
 Pronto quando: `docker compose exec redis redis-cli ping` responde `PONG` e `docker compose exec mongo mongosh --eval 'db.runCommand({ ping: 1 })'` responde `ok: 1`.
 
