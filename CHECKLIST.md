@@ -100,11 +100,11 @@ Pronto quando: `docker compose exec redis redis-cli ping` responde `PONG` e `doc
 
 Guias: `migrations.md`, `schema.md`, `models.md`, `factories.md`.
 
-- [ ] Criar a migration da tabela `customers` com `laravel make:migration`.
-- [ ] Colunas: `id`, `name`, `email` (único), `phone` (opcional), timestamps.
-- [ ] Rodar `laravel migrate` e conferir com `laravel migrate:status`.
-- [ ] Criar `src/models/customer.rs` com a struct `Customer` e registrar o módulo em `src/models/mod.rs`.
-- [ ] Criar a factory do `Customer` no mesmo arquivo do model.
+- [X] Criar a migration da tabela `customers` com `laravel make:migration`.
+- [X] Colunas: `id`, `name`, `email` (único), `phone` (opcional), timestamps.
+- [X] Rodar `laravel migrate` e conferir com `laravel migrate:status`.
+- [X] Criar `src/models/customer.rs` com a struct `Customer` e registrar o módulo em `src/models/mod.rs`.
+- [X] Criar a factory do `Customer` no mesmo arquivo do model.
 
 Pronto quando: a tabela existe (`docker compose exec db psql -U postgres laravel -c '\d customers'`) e o projeto compila.
 

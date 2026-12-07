@@ -11,3 +11,8 @@ pub mod seeders;
 pub mod testing;
 
 pub use app::{configure, create};
+
+#[cfg(rust_analyzer)]
+mod migrations {
+    include!(concat!(env!("OUT_DIR"), "/migrations.rs"));
+}
