@@ -39,6 +39,8 @@ services:
       POSTGRES_HOST_AUTH_METHOD: trust
       POSTGRES_DB: laravel
       POSTGRES_USER: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
     volumes:
       - pg-data:/var/lib/postgresql/data
     mem_limit: 512m
@@ -59,6 +61,8 @@ services:
       --appendonly yes
     mem_limit: 256m
     memswap_limit: 256m
+    ports:
+      - "127.0.0.1:6379:6379"
     volumes:
       - redis-data:/data
     healthcheck:
@@ -76,6 +80,8 @@ services:
     command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
     mem_limit: 1g
     memswap_limit: 1g
+    ports:
+      - "127.0.0.1:27017:27017"
     volumes:
       - mongo-data:/data/db
     healthcheck:
