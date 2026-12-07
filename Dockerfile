@@ -6,8 +6,9 @@ COPY --from=node:24-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/nod
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
  && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
-# The base image ships only cargo and rustc; the project lints and formats in CI.
-RUN rustup component add rustfmt clippy
+# The base image ships only cargo and rustc; the project lints and formats in CI,
+# and rust-analyzer needs the standard library sources.
+RUN rustup component add rustfmt clippy rust-src
 
 # Same uid/gid as the host user, so files in the bind mount stay editable.
 ARG UID=1000
