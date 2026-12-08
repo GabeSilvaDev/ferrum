@@ -12,13 +12,13 @@ Um cadastro de clientes (`name`, `email`, `phone`) com listar, ver, criar, edita
 
 Cada tecnologia tem um papel que faz sentido no problema:
 
-| Peça | Papel no projeto |
-| --- | --- |
-| Postgres (relacional) | Guarda os clientes. É a fonte da verdade. |
-| Redis | Cache da listagem e do detalhe, apagado quando um cliente muda. |
-| Fila | A cada criação, edição ou exclusão, um job registra o histórico fora da requisição. |
+| Peça                     | Papel no projeto                                                                       |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| Postgres (relacional)    | Guarda os clientes. É a fonte da verdade.                                              |
+| Redis                    | Cache da listagem e do detalhe, apagado quando um cliente muda.                        |
+| Fila                     | A cada criação, edição ou exclusão, um job registra o histórico fora da requisição.    |
 | MongoDB (não relacional) | Guarda o histórico: um documento por evento, com o retrato do cliente naquele momento. |
-| React + Inertia | Telas de listagem, formulário e detalhe. |
+| React + Inertia          | Telas de listagem, formulário e detalhe.                                               |
 
 Fluxo de uma escrita: handler → service → repository (Postgres) → apaga o cache (Redis) → enfileira o job → o worker grava o histórico (MongoDB).
 
@@ -73,10 +73,10 @@ Guias oficiais: `https://github.com/laravel/rust-framework/blob/0.x/docs/<guia>.
 
 Sem isto, o resto trava no compilador. Material: "The Rust Book" (`https://doc.rust-lang.org/book/`), capítulos 3 a 10.
 
-- [X] Sei a diferença entre `let` e `let mut`.
+- [x] Sei a diferença entre `let` e `let mut`.
 - [x] Sei o que é ownership e a diferença entre `T`, `&T` e `&mut T`.
-- [X] Sei usar `Option<T>` e `Result<T, E>`, e o que o operador `?` faz.
-- [X] Sei declarar `struct`, `impl` e `trait`, e implementar um trait para uma struct.
+- [x] Sei usar `Option<T>` e `Result<T, E>`, e o que o operador `?` faz.
+- [x] Sei declarar `struct`, `impl` e `trait`, e implementar um trait para uma struct.
 - [x] Sei como funcionam módulos: `mod`, `pub`, `use` e o arquivo `mod.rs`.
 - [x] Sei o básico de `async fn` e `.await`.
 - [x] Li `src/app.rs`, `src/routes/web.rs`, `src/http/handlers/welcome.rs` e `src/models/user.rs` e entendo cada linha.
@@ -87,12 +87,12 @@ Pronto quando: você consegue explicar em voz alta o que `welcome.rs` faz e por 
 
 Guias: `redis.md`, `cache.md`, `configuration.md`.
 
-- [X] Adicionar um serviço `redis` no `compose.yml`, com `mem_limit`.
-- [X] Adicionar um serviço `mongo` no `compose.yml`, com `mem_limit` e volume nomeado.
-- [X] Não publicar as portas desses dois serviços no host; o app os alcança pelo nome do serviço.
-- [X] Ajustar `REDIS_URL` no `.env` para o host do serviço.
-- [X] Criar a variável de ambiente com a URL do MongoDB no `.env`.
-- [X] `docker compose up -d` sobe quatro containers sem erro.
+- [x] Adicionar um serviço `redis` no `compose.yml`, com `mem_limit`.
+- [x] Adicionar um serviço `mongo` no `compose.yml`, com `mem_limit` e volume nomeado.
+- [x] Não publicar as portas desses dois serviços no host; o app os alcança pelo nome do serviço.
+- [x] Ajustar `REDIS_URL` no `.env` para o host do serviço.
+- [x] Criar a variável de ambiente com a URL do MongoDB no `.env`.
+- [x] `docker compose up -d` sobe quatro containers sem erro.
 
 Pronto quando: `docker compose exec redis redis-cli ping` responde `PONG` e `docker compose exec mongo mongosh --eval 'db.runCommand({ ping: 1 })'` responde `ok: 1`.
 
@@ -100,11 +100,11 @@ Pronto quando: `docker compose exec redis redis-cli ping` responde `PONG` e `doc
 
 Guias: `migrations.md`, `schema.md`, `models.md`, `factories.md`.
 
-- [X] Criar a migration da tabela `customers` com `laravel make:migration`.
-- [X] Colunas: `id`, `name`, `email` (único), `phone` (opcional), timestamps.
-- [X] Rodar `laravel migrate` e conferir com `laravel migrate:status`.
-- [X] Criar `src/models/customer.rs` com a struct `Customer` e registrar o módulo em `src/models/mod.rs`.
-- [X] Criar a factory do `Customer` no mesmo arquivo do model.
+- [x] Criar a migration da tabela `customers` com `laravel make:migration`.
+- [x] Colunas: `id`, `name`, `email` (único), `phone` (opcional), timestamps.
+- [x] Rodar `laravel migrate` e conferir com `laravel migrate:status`.
+- [x] Criar `src/models/customer.rs` com a struct `Customer` e registrar o módulo em `src/models/mod.rs`.
+- [x] Criar a factory do `Customer` no mesmo arquivo do model.
 
 Pronto quando: a tabela existe (`docker compose exec db psql -U postgres laravel -c '\d customers'`) e o projeto compila.
 
@@ -112,12 +112,12 @@ Pronto quando: a tabela existe (`docker compose exec db psql -U postgres laravel
 
 Guias: `queries.md`, `container.md`.
 
-- [ ] Criar o módulo `src/repositories/` e registrar em `src/lib.rs`.
-- [ ] Declarar o trait `CustomerRepository` com as operações: listar, buscar por id, criar, atualizar, excluir.
-- [ ] Decidir o tipo de retorno de cada operação. Buscar por id pode não achar: qual tipo expressa isso?
-- [ ] Criar a struct que implementa o trait usando o Postgres.
-- [ ] Registrar a implementação no container para que possa ser injetada.
-- [ ] Descobrir no guia `container.md` como injetar por trait, e não pela struct concreta.
+- [x] Criar o módulo `src/repositories/` e registrar em `src/lib.rs`.
+- [x] Declarar o trait `CustomerRepository` com as operações: listar, buscar por id, criar, atualizar, excluir.
+- [x] Decidir o tipo de retorno de cada operação. Buscar por id pode não achar: qual tipo expressa isso?
+- [x] Criar a struct que implementa o trait usando o Postgres.
+- [x] Registrar a implementação no container para que possa ser injetada.
+- [x] Descobrir no guia `container.md` como injetar por trait, e não pela struct concreta.
 
 Pronto quando: o projeto compila e trocar a implementação exigiria mexer em um único lugar.
 
@@ -215,12 +215,12 @@ A regra desta etapa é usar o mínimo de mock. Os testes de feature passam pelo 
 
 O que é real e o que é falso nos testes:
 
-| Peça | Nos testes |
-| --- | --- |
-| Banco relacional | Real, em SQLite. Repository e service verdadeiros. |
-| Cache | Real, no store `memory` (já vem assim em `src/testing.rs`). |
-| Fila | Real, na conexão `sync`: o job roda na hora, dentro do teste. |
-| MongoDB | O único falso: um `CustomerHistoryRepository` em memória, trocado com `app.swap`. |
+| Peça             | Nos testes                                                                        |
+| ---------------- | --------------------------------------------------------------------------------- |
+| Banco relacional | Real, em SQLite. Repository e service verdadeiros.                                |
+| Cache            | Real, no store `memory` (já vem assim em `src/testing.rs`).                       |
+| Fila             | Real, na conexão `sync`: o job roda na hora, dentro do teste.                     |
+| MongoDB          | O único falso: um `CustomerHistoryRepository` em memória, trocado com `app.swap`. |
 
 É no MongoDB que a interface se paga: sem o trait, não haveria como trocar a implementação.
 
@@ -369,13 +369,13 @@ Antes de começar qualquer um, conferir de novo se ele já existe: o framework m
 
 Estes pacotes do Laravel PHP não precisam ser portados, porque a função já é nativa:
 
-| Pacote no PHP | No Laravel Rust | Guia |
-| --- | --- | --- |
-| Scout | busca em models | `search.md` |
-| Pennant | feature flags | `feature-flags.md` |
-| Socialite | login social (Google, GitHub, Microsoft) | `social-login.md` |
-| Reverb | servidor WebSocket | `websockets.md` |
-| SDK do Sentry | traces por OpenTelemetry | `tracing.md` |
+| Pacote no PHP | No Laravel Rust                          | Guia               |
+| ------------- | ---------------------------------------- | ------------------ |
+| Scout         | busca em models                          | `search.md`        |
+| Pennant       | feature flags                            | `feature-flags.md` |
+| Socialite     | login social (Google, GitHub, Microsoft) | `social-login.md`  |
+| Reverb        | servidor WebSocket                       | `websockets.md`    |
+| SDK do Sentry | traces por OpenTelemetry                 | `tracing.md`       |
 
 ### Candidatos: pacotes oficiais do Laravel
 

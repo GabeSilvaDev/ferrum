@@ -1,8 +1,11 @@
+use std::sync::Arc;
+
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
 use crate::models::User;
+use crate::repositories::{CustomerRepository, PostgresCustomerRepository};
 use crate::routes;
 
 pub fn configure() -> ApplicationBuilder {
@@ -11,6 +14,9 @@ pub fn configure() -> ApplicationBuilder {
         .with_schema(laravel::db::schema!("database/schema"))
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
+        })
+        .with_services(|app| {
+            app.singleton_as(async |_app| Ok(Arc::new(PostgresCustomerRepository) as Arc<dyn CustomerRepository>));
         })
         .with_routing(|routing, _| {
             routing
