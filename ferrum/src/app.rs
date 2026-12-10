@@ -7,6 +7,7 @@ use crate::http::middleware::{HandleInertiaRequests, example_middleware};
 use crate::models::User;
 use crate::repositories::{CustomerRepository, PostgresCustomerRepository};
 use crate::routes;
+use crate::services::CustomerService;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -17,6 +18,12 @@ pub fn configure() -> ApplicationBuilder {
         })
         .with_services(|app| {
             app.singleton_as(async |_app| Ok(Arc::new(PostgresCustomerRepository) as Arc<dyn CustomerRepository>));
+
+            app.singleton(async |app| {
+                let customers = app.resolve::<dyn CustomerRepository>().await?;
+
+                Ok(CustomerService::new(customers))
+            });
         })
         .with_routing(|routing, _| {
             routing
