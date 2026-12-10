@@ -127,11 +127,11 @@ Pergunta para pensar: métodos `async` em trait têm uma particularidade em Rust
 
 Guias: `container.md`, `errors.md`.
 
-- [ ] Criar `src/services/customer_service.rs` e registrar o módulo.
-- [ ] O service recebe o repository por injeção; ele não conhece o Postgres.
-- [ ] Um método por caso de uso: listar, buscar, criar, atualizar, excluir.
-- [ ] Regra de negócio fica aqui. Exemplo: e-mail duplicado deve virar um erro claro.
-- [ ] Registrar o service no container.
+- [x] Criar `src/services/customer_service.rs` e registrar o módulo.
+- [x] O service recebe o repository por injeção; ele não conhece o Postgres.
+- [x] Um método por caso de uso: listar, buscar, criar, atualizar, excluir.
+- [X] Regra de negócio fica aqui. Exemplo: e-mail duplicado deve virar um erro claro.
+- [X] Registrar o service no container.
 
 Pronto quando: o service compila sem importar nada de `laravel::db`.
 
