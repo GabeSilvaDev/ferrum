@@ -16,6 +16,7 @@ pub trait CustomerRepository: Send + Sync {
     async fn create(&self, data: CustomerData) -> laravel::Result<Customer>;
     async fn update(&self, id: i64, data: CustomerData) -> laravel::Result<Option<Customer>>;
     async fn delete(&self, id: i64) -> laravel::Result<bool>;
+    async fn find_by_email(&self, email: &str) -> laravel::Result<Option<Customer>>;
 }
 
 pub struct PostgresCustomerRepository;
@@ -56,5 +57,9 @@ impl CustomerRepository for PostgresCustomerRepository {
 
     async fn delete(&self, id: i64) -> laravel::Result<bool> {
         Ok(Customer::destroy([id]).await? > 0)
+    }
+
+    async fn find_by_email(&self, email: &str) -> laravel::Result<Option<Customer>> {
+        Customer::query().filter(Customer::email.eq(email)).first().await
     }
 }
